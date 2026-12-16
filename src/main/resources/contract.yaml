@@ -19,7 +19,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: '^\\d{4}-(0[1-9]|1[0-2])$'
+            pattern: '^\d{4}-(0[1-9]|1[0-2])$'
       responses:
         '200':
           description: Eventos de ponto normalizados
@@ -76,7 +76,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: '^\\d{4}-(0[1-9]|1[0-2])$'
+            pattern: '^\d{4}-(0[1-9]|1[0-2])$'
             example: '2026-12'
         - name: timezone
           in: query
