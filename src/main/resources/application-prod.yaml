@@ -1,0 +1,25 @@
+# Explicit production profile. Activate with SPRING_PROFILES_ACTIVE=prod.
+# Required values intentionally have no local/H2 fallback: startup must fail closed.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  flyway:
+    enabled: true
+  h2:
+    console:
+      enabled: false
+  rabbitmq:
+    publisher-confirm-type: simple
+
+secullum:
+  base-url: ${SECULLUM_BASE_URL}
+
+logging:
+  pattern:
+    level: "%5p [corr:%X{X-Correlation-Id}]"
