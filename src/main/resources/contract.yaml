@@ -211,7 +211,7 @@ components:
           format: date-time
         origin:
           type: string
-          enum: [ORIGINAL, APPROVED_ADJUSTMENT]
+          enum: [ORIGINAL]
         approvedAdjustmentIds:
           type: array
           items:
