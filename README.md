@@ -48,17 +48,13 @@ A existência dos endpoints e testes técnicos não equivale, isoladamente, à h
 
 ## Testes
 
-Execute a suíte do projeto com:
-
-```bash
-./mvnw test
-```
-
-Em ambiente sem Maven Wrapper:
+Execute a suíte do projeto com Maven instalado:
 
 ```bash
 mvn test
 ```
+
+Este checkout não contém Maven Wrapper (`mvnw`). Se o wrapper for adicionado futuramente, o comando poderá ser atualizado para `./mvnw test`.
 
 Os testes de integração que dependem de Testcontainers exigem Docker disponível. A cobertura de sincronização deve verificar persistência PostgreSQL, retry idempotente, concorrência e isolamento físico tenant A/B. A jornada completa JWT real → Gateway → serviço → PostgreSQL ainda é um gate de integração separado; testes que injetam diretamente headers internos não substituem essa evidência.
 
