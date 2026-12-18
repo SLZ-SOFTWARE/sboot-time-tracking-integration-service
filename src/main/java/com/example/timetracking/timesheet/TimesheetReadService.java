@@ -35,12 +35,14 @@ public class TimesheetReadService {
 
         List<TimeClockEvent> originals = repository.findOriginalEvents(tenantId, employeeId, fromInclusive, toExclusive);
         List<UUID> eventIds = originals.stream().map(TimeClockEvent::clientEventId).toList();
-        Map<UUID, List<UUID>> approvedByOriginal = repository.findApprovedAdjustments(tenantId, employeeId, eventIds)
-                .stream()
-                .collect(Collectors.groupingBy(
-                        TimeClockAdjustment::originalClientEventId,
-                        Collectors.mapping(TimeClockAdjustment::id, Collectors.toList())
-                ));
+        Map<UUID, List<UUID>> approvedByOriginal = eventIds.isEmpty()
+                ? Map.of()
+                : repository.findApprovedAdjustments(tenantId, employeeId, eventIds)
+                        .stream()
+                        .collect(Collectors.groupingBy(
+                                TimeClockAdjustment::originalClientEventId,
+                                Collectors.mapping(TimeClockAdjustment::id, Collectors.toList())
+                        ));
 
         return originals.stream()
                 .map(event -> new TimesheetItem(
