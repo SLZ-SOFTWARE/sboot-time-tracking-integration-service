@@ -37,6 +37,7 @@ class TimesheetReadServiceTest {
         assertThat(repository.tenantId).isEqualTo("tenant-a");
         assertThat(repository.employeeId).isEqualTo("emp-1");
         assertThat(repository.eventIds).containsExactly(eventId);
+        assertThat(repository.adjustmentQueryCount).isEqualTo(1);
     }
 
     @Test
@@ -50,12 +51,13 @@ class TimesheetReadServiceTest {
     }
 
     @Test
-    void emptyMonthDoesNotQueryAdjustmentsWithFabricatedIds() {
+    void emptyMonthSkipsAdjustmentQuery() {
         CapturingRepository repository = new CapturingRepository(List.of(), List.of());
 
         assertThat(new TimesheetReadService(repository)
                 .read("tenant-a", "emp-1", YearMonth.of(2026, 8), SAO_PAULO)).isEmpty();
         assertThat(repository.eventIds).isEmpty();
+        assertThat(repository.adjustmentQueryCount).isZero();
     }
 
     @Test
@@ -79,6 +81,7 @@ class TimesheetReadServiceTest {
         assertThat(repository.tenantId).isNull();
         assertThat(repository.employeeId).isNull();
         assertThat(repository.eventIds).isEmpty();
+        assertThat(repository.adjustmentQueryCount).isZero();
     }
 
     private static final class CapturingRepository implements TimesheetReadRepository {
@@ -89,6 +92,7 @@ class TimesheetReadServiceTest {
         private Instant fromInclusive;
         private Instant toExclusive;
         private Collection<UUID> eventIds = new ArrayList<>();
+        private int adjustmentQueryCount;
 
         private CapturingRepository(List<TimeClockEvent> events, List<TimeClockAdjustment> adjustments) {
             this.events = events;
@@ -106,6 +110,7 @@ class TimesheetReadServiceTest {
 
         @Override
         public List<TimeClockAdjustment> findApprovedAdjustments(String tenantId, String employeeId, Collection<UUID> originalClientEventIds) {
+            adjustmentQueryCount++;
             this.eventIds = List.copyOf(originalClientEventIds);
             return adjustments;
         }
